@@ -1,0 +1,85 @@
+-- Khởi tạo thư viện
+local Fluent = loadstring(game:HttpGet("https://raw.githubusercontent.com/obiisenpai/Fluent/refs/heads/main/FluentMorph.lua"))()
+
+-- Tạo Window chính
+local Window = Fluent:CreateWindow({
+    Title = "Royx Hub | Premium",
+    SubTitle = "by FluentMorph",
+    TitleFont = Enum.Font.GothamBold,
+    TitleSize = 18,
+    AcrylicIntensity = 0.5, -- Độ nhòe của nền (Glassmorphism)
+    Theme = "DeepDark", -- Chủ đề tối sâu
+})
+
+-- Tạo Tab Main
+local Tab = Window:AddTab({ Title = "Main", Icon = "rbxassetid://4483345998" })
+
+-- 1. Chức năng Thông báo (Notification)
+Fluent:Notify({
+    Title = "Royx Hub",
+    Content = "Đã tải xong giao diện thử nghiệm!",
+    Duration = 5
+})
+
+-- 2. Nút bấm (Button)
+Tab:AddButton({
+    Title = "Click Me",
+    Description = "Bấm vào đây để in thông báo ra console",
+    Callback = function()
+        print("Nút đã được bấm!")
+    end
+})
+
+-- 3. Công tắc (Toggle)
+local MyToggle = Tab:AddToggle("AutoFarm", {
+    Title = "Auto Farm", 
+    Default = false,
+    Description = "Bật để tự động đánh quái"
+})
+
+MyToggle:OnChanged(function(Value)
+    print("Trạng thái Auto Farm:", Value)
+    _G.AutoFarm = Value
+end)
+
+-- 4. Thanh trượt (Slider)
+local MySlider = Tab:AddSlider("WalkSpeed", {
+    Title = "Tốc độ chạy",
+    Description = "Điều chỉnh tốc độ di chuyển của nhân vật",
+    Default = 16,
+    Min = 16,
+    Max = 300,
+    Rounding = 1,
+    Callback = function(Value)
+        if game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("Humanoid") then
+            game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+        end
+    end
+})
+
+-- 5. Danh sách chọn (Dropdown)
+local MyDropdown = Tab:AddDropdown("SelectWeapon", {
+    Title = "Chọn vũ khí",
+    Values = {"Melee", "Sword", "Fruit", "Gun"},
+    Multi = false,
+    Default = "Melee",
+})
+
+MyDropdown:OnChanged(function(Value)
+    print("Vũ khí đã chọn:", Value)
+end)
+
+-- 6. Nhập văn bản (Input)
+Tab:AddInput("TeleportPlayer", {
+    Title = "Dịch chuyển đến người chơi",
+    Default = "",
+    Placeholder = "Nhập tên người chơi...",
+    Numeric = false,
+    Finished = true,
+    Callback = function(Value)
+        print("Đang tìm người chơi: " .. Value)
+    end
+})
+
+-- Chọn tab mặc định khi mở menu
+Window:SelectTab(1)
